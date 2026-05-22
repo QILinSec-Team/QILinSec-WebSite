@@ -1,0 +1,16 @@
+﻿---
+import ContactButtons from "./ContactButtons.astro";
+import { site } from "../data/site";
+---
+<footer class="w-full min-w-0 border-t border-white/10 bg-void/80 py-8 backdrop-blur-xl">
+  <div class="container-shell min-w-0">
+    <div class="flex min-w-0 flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div class="min-w-0 text-base text-mist">
+        <p>{site.nameZh} · {site.nameEn}</p>
+        <p class="mt-1">Research / CTF / Red Team / Security Engineering</p>
+      </div>
+      <ContactButtons compact />
+    </div>
+  </div>
+</footer>
+

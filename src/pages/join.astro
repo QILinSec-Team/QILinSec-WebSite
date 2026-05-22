@@ -1,0 +1,58 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import ContactButtons from "../components/ContactButtons.astro";
+import { tracks } from "../data/tracks";
+---
+<BaseLayout title="加入我们" description="加入 QiLinSec 行动序列 QiLinSec，参与 Web 安全、漏洞研究、红蓝对抗、安全开发与 CTF 训练。">
+  <section class="section-pad">
+    <div class="container-shell grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="font-mono text-base uppercase tracking-[0.28em] text-qilinBlue">JOIN_PROTOCOL</p>
+        <h1 class="mt-4 text-4xl font-bold tracking-tight text-moon md:text-6xl">加入 QiLinSec 行动序列</h1>
+        <p class="mt-6 text-lg leading-9 text-mist">我们欢迎愿意长期学习、复盘和输出的成员。正式联系方式确定前，本页先作为招新流程与方向说明。</p>
+        <div class="mt-8">
+          <ButtonLink href="/announcements" label="查看招新公告" />
+        </div>
+      </div>
+      <div class="glass-panel rounded-[2rem] p-8">
+        <h2 class="text-2xl font-bold text-moon">建议招新流程</h2>
+        <ol class="mt-6 grid gap-5 text-mist">
+          <li><strong class="text-qilinBlue">01 · 方向了解：</strong>阅读团队方向和近期公告，选择感兴趣方向。</li>
+          <li><strong class="text-qilinBlue">02 · 基础沟通：</strong>提交昵称、方向、基础经历和学习目标。</li>
+          <li><strong class="text-qilinBlue">03 · 训练任务：</strong>完成指定题目、复现或工具实践。</li>
+          <li><strong class="text-qilinBlue">04 · 复盘输出：</strong>提交 Writeup、报告或脚本，进入持续训练。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="pb-24">
+    <div class="container-shell">
+      <h2 class="text-3xl font-bold text-moon">可加入方向</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {tracks.map((track) => (
+          <article class="glass-panel rounded-3xl p-6">
+            <h3 class="text-xl font-bold text-moon">{track.title}</h3>
+            <p class="mt-4 text-base leading-7 text-mist">{track.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-24" id="contact">
+    <div class="container-shell">
+      <p class="font-mono text-base uppercase tracking-[0.28em] text-qilinBlue">Contact</p>
+      <h2 class="mt-3 text-3xl font-bold text-moon">Access Channels</h2>
+      <p class="mt-4 max-w-2xl text-mist">B站主页、QQ群和微信群二维码已接入。选择一个访问通道，进入公开交流与招新信息流。</p>
+      <div class="mt-8">
+        <ContactButtons />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+
+
+
+

@@ -1,0 +1,28 @@
+﻿---
+import { site } from "../data/site";
+const items = [
+  { label: "首页", href: "/" },
+  { label: "公告", href: "/announcements" },
+  { label: "博客", href: "/blog" },
+  { label: "成员", href: "/members" },
+  { label: "招新", href: "/join" },
+];
+---
+<header class="sticky top-0 z-50 border-b border-white/10 bg-void/75 backdrop-blur-2xl">
+  <div class="container-shell flex min-h-20 flex-wrap items-center justify-between gap-4 py-3 md:flex-nowrap">
+    <a href="/" class="flex min-h-12 items-center gap-3 rounded-2xl focus-visible:outline-qilinBlue" aria-label="返回首页">
+      <img src={site.logoDark} alt="麒麟安全团队 Logo" class="h-11 w-11 rounded-xl object-cover shadow-glowRed" />
+      <span class="grid leading-tight">
+        <strong class="text-base font-bold text-moon">{site.nameZh}</strong>
+        <span class="font-mono text-base uppercase tracking-[0.24em] text-qilinBlue">{site.nameEn}</span>
+      </span>
+    </a>
+    <nav class="order-3 flex w-full items-center gap-2 overflow-x-auto pb-1 md:order-none md:w-auto md:overflow-visible md:pb-0" aria-label="主导航">
+      {items.map((item) => (
+        <a class="inline-flex min-h-11 shrink-0 items-center rounded-full px-4 py-2 text-base text-mist transition hover:bg-white/10 hover:text-moon" href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+    <a href="/join" class="hidden min-h-11 rounded-full bg-gradient-to-r from-qilinRed to-qilinBlue px-5 py-2.5 text-base font-bold text-white shadow-glowBlue transition hover:-translate-y-0.5 lg:inline-flex">加入我们</a>
+  </div>
+</header>
+

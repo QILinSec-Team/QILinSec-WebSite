@@ -1,0 +1,140 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import AnnouncementCard from "../components/AnnouncementCard.astro";
+import MemberCard from "../components/MemberCard.astro";
+import ContactButtons from "../components/ContactButtons.astro";
+import TerminalPanel from "../components/TerminalPanel.astro";
+import { getCollection } from "astro:content";
+import { site } from "../data/site";
+import { tracks } from "../data/tracks";
+import { members } from "../data/members";
+import { projects } from "../data/projects";
+
+const announcements = (await getCollection("announcements"))
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<BaseLayout title={site.nameZh}>
+  <section class="relative overflow-hidden py-20 md:py-28">
+    <div class="container-shell grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+      <div>
+        <p class="font-mono text-base uppercase tracking-[0.32em] text-qilinBlue">Red-Blue Cyber Terminal</p>
+        <h1 class="mt-6 max-w-4xl text-5xl font-bold leading-tight tracking-[-0.05em] text-moon md:text-7xl">
+          QiLinSec，<span class="gradient-text">红蓝赛博安全实验室。</span>
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-9 text-mist">
+          以终端化的信息组织方式呈现团队公告、研究记录、成员档案与社群入口，让安全训练、漏洞研究和红蓝对抗形成可持续的公开门户。
+        </p>
+        <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+          <ButtonLink href="/join" label="JOIN_PROTOCOL" />
+          <ButtonLink href="/announcements" label="READ_LOGS" variant="secondary" />
+        </div>
+        <div class="mt-10 grid gap-4 sm:grid-cols-3">
+          <div class="glass-panel rounded-3xl p-5">
+            <strong class="text-2xl text-qilinRed">05</strong>
+            <p class="mt-2 text-base text-mist">capability modules</p>
+          </div>
+          <div class="glass-panel rounded-3xl p-5">
+            <strong class="text-2xl text-qilinBlue">24/7</strong>
+            <p class="mt-2 text-base text-mist">continuous watch</p>
+          </div>
+          <div class="glass-panel rounded-3xl p-5">
+            <strong class="text-2xl text-moon">Open</strong>
+            <p class="mt-2 text-base text-mist">open access</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid gap-5">
+        <div class="cyber-border rounded-[2rem] p-px">
+          <div class="glass-panel relative overflow-hidden rounded-[2rem] p-8">
+            <div class="absolute left-8 top-8 h-28 w-28 rounded-full bg-qilinRed/25 blur-3xl"></div>
+            <div class="absolute bottom-8 right-8 h-32 w-32 rounded-full bg-qilinBlue/25 blur-3xl"></div>
+            <img src={site.logoDark} alt="麒麟安全团队红蓝双麒麟 Logo" class="relative mx-auto aspect-square w-full max-w-[420px] object-contain drop-shadow-[0_0_42px_rgba(24,200,245,0.22)]" />
+          </div>
+        </div>
+        <TerminalPanel />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container-shell">
+      <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="font-mono text-base uppercase tracking-[0.28em] text-qilinRed">Operation Logs</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-moon md:text-5xl">最新团队日志</h2>
+        </div>
+        <ButtonLink href="/announcements" label="查看全部日志" variant="secondary" />
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        {announcements.map((item) => (
+          <AnnouncementCard title={item.data.title} description={item.data.description} date={item.data.date} category={item.data.category} pinned={item.data.pinned} href={`/announcements/${item.slug}`} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container-shell">
+      <p class="font-mono text-base uppercase tracking-[0.28em] text-qilinBlue">Capability Modules</p>
+      <h2 class="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-moon md:text-5xl">以模块化能力组织研究、训练和攻防复盘。</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {tracks.map((track) => (
+          <article class={`glass-panel rounded-3xl p-6 ${track.tone === "red" ? "hover:border-qilinRed/50" : "hover:border-qilinBlue/50"} transition hover:-translate-y-1`}>
+            <h3 class="text-xl font-bold text-moon">{track.title}</h3>
+            <p class="mt-4 text-base leading-7 text-mist">{track.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <p class="font-mono text-base uppercase tracking-[0.28em] text-qilinRed">Operators</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-moon md:text-5xl">Operator Profiles：成员档案以方向、状态和公开成果为核心。</h2>
+        <p class="mt-5 text-mist">成员数据已接入公开收集表，仅展示别名、方向和官网介绍。</p>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {members.slice(0, 2).map((member) => <MemberCard {...member} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container-shell">
+      <p class="font-mono text-base uppercase tracking-[0.28em] text-qilinBlue">System Roadmap</p>
+      <h2 class="mt-3 text-3xl font-bold tracking-tight text-moon md:text-5xl">把公告、研究笔记、社群入口和训练体系组织成一个长期运行的团队系统。</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {projects.map((project) => (
+          <article class="glass-panel rounded-3xl p-6">
+            <span class="rounded-full bg-white/10 px-3 py-1 text-xs text-white/70">{project.status}</span>
+            <h3 class="mt-5 text-xl font-bold text-moon">{project.title}</h3>
+            <p class="mt-4 text-base leading-7 text-mist">{project.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad pt-0" id="contact">
+    <div class="container-shell">
+      <div class="mb-8">
+        <p class="font-mono text-base uppercase tracking-[0.28em] text-qilinRed">Access Channels</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-moon md:text-5xl">访问通道</h2>
+        <p class="mt-5 max-w-2xl text-mist">B站主页、QQ群和微信群二维码已接入。微信群二维码过期后，替换 `public/contact-wechat.png` 即可。</p>
+      </div>
+      <ContactButtons />
+    </div>
+  </section>
+</BaseLayout>
+
+
+
+
+
+
+
+

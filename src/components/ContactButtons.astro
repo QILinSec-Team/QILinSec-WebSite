@@ -1,0 +1,41 @@
+﻿---
+import { contactLinks } from "../data/contact";
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+<div class={compact ? "flex w-full min-w-0 flex-wrap gap-2 md:w-auto md:justify-end" : "grid items-start gap-4 md:grid-cols-3"}>
+  {contactLinks.map((item) => (
+    <a
+      id={item.title === "QQ群" ? "qq-group" : item.title === "微信群" ? "wechat-group" : undefined}
+      href={item.href}
+      target={item.href.startsWith("http") ? "_blank" : undefined}
+      rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+      class={compact
+        ? `inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-base font-bold transition hover:-translate-y-0.5 ${item.tone === "red" ? "border-qilinRed/35 bg-qilinRed/10 text-qilinRed hover:bg-qilinRed/20" : "border-qilinBlue/35 bg-qilinBlue/10 text-qilinBlue hover:bg-qilinBlue/20"}`
+        : `glass-panel block h-fit rounded-3xl p-6 transition hover:-translate-y-1 ${item.tone === "red" ? "hover:border-qilinRed/55" : "hover:border-qilinBlue/55"}`
+      }
+    >
+      {compact ? (
+        <span>{item.title}</span>
+      ) : (
+        <>
+          <span class={`font-mono text-base uppercase tracking-[0.24em] ${item.tone === "red" ? "text-qilinRed" : "text-qilinBlue"}`}>{item.label}</span>
+          <h3 class="mt-4 text-xl font-bold text-moon">{item.title}</h3>
+          <p class="mt-3 text-base leading-7 text-mist">{item.desc}</p>
+          {item.qrImage && (
+            <div class="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+              <img src={item.qrImage} alt={`${item.title}二维码`} class="aspect-[4/5] w-full rounded-xl object-contain" loading="lazy" />
+            </div>
+          )}
+          {item.groupId && <p class="mt-4 font-mono text-base text-qilinRed">群号：{item.groupId}</p>}
+          <span class="mt-5 inline-flex text-base font-bold text-moon">{item.action} →</span>
+        </>
+      )}
+    </a>
+  ))}
+</div>
+
+

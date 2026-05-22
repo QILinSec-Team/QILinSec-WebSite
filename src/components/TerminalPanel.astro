@@ -1,0 +1,32 @@
+﻿---
+const lines = [
+  { prompt: "system", text: "INITIALIZING QILINSEC LAB...", tone: "blue" },
+  { prompt: "module", text: "web_security: active", tone: "red" },
+  { prompt: "module", text: "vulnerability_research: active", tone: "blue" },
+  { prompt: "module", text: "red_blue_ops: monitoring", tone: "red" },
+  { prompt: "module", text: "ctf_training: online", tone: "blue" },
+  { prompt: "access", text: "public_group: open", tone: "red" },
+];
+---
+<div class="terminal-panel rounded-[1.7rem] border border-white/10 bg-black/35 p-5 font-mono shadow-glass">
+  <div class="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
+    <div class="flex gap-2" aria-hidden="true">
+      <span class="h-3 w-3 rounded-full bg-qilinRed"></span>
+      <span class="h-3 w-3 rounded-full bg-yellow-300"></span>
+      <span class="h-3 w-3 rounded-full bg-qilinBlue"></span>
+    </div>
+    <p class="text-xs uppercase tracking-[0.24em] text-white/45">QiLinSec Terminal</p>
+  </div>
+  <div class="grid gap-3 text-sm">
+    {lines.map((line) => (
+      <p class="terminal-line">
+        <span class={line.tone === "red" ? "text-qilinRed" : "text-qilinBlue"}>[{line.prompt}]</span>
+        <span class="text-moon/90"> {line.text}</span>
+      </p>
+    ))}
+    <p class="terminal-line">
+      <span class="text-qilinBlue">[status]</span>
+      <span class="text-moon/90"> waiting_for_new_operators</span><span class="terminal-cursor">_</span>
+    </p>
+  </div>
+</div>

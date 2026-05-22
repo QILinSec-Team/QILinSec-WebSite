@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="麒麟安全团队官网，关注 CTF、渗透测试、漏洞研究、红蓝对抗与安全开发。">
+  <title>麒麟安全团队 | Kylin Security Team</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="floating-nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="返回首页">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span class="brand-text">
+            <strong>麒麟安全</strong>
+            <span>Kylin Security Team</span>
+          </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="打开导航菜单">
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav-links" id="site-menu" aria-label="主导航">
+          <a href="#about">概览</a>
+          <a href="#tracks">研究方向</a>
+          <a href="#ecosystem">团队生态</a>
+          <a href="#notes">开源记录</a>
+          <a class="nav-cta" href="#contact">联系</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero section">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">NETWORK SECURITY RESEARCH LAB</p>
+            <h1>以研究为方法，以实战为校验。</h1>
+            <p class="hero-lead">
+              麒麟安全团队关注 Web 安全、漏洞复现、红蓝对抗与安全开发。
+              我们用 CTF 和专题训练夯实基础，用漏洞研究和对抗演练验证判断，
+              再把结论落回脚本、报告与工程约束里。
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#tracks">查看研究方向</a>
+              <a class="button button-secondary" href="#ecosystem">查看团队生态</a>
+            </div>
+
+            <div class="hero-meta" aria-label="团队方法">
+              <article class="meta-card">
+                <span>研究</span>
+                <p>从题目、公告和真实组件问题中提炼可复用的判断框架。</p>
+              </article>
+              <article class="meta-card">
+                <span>实战</span>
+                <p>关注真实利用条件、攻击路径和检测响应，而不是停留在结论层。</p>
+              </article>
+              <article class="meta-card">
+                <span>工程</span>
+                <p>把分析结果沉淀为脚本、规范、检查项和可协作的输出。</p>
+              </article>
+            </div>
+          </div>
+
+          <aside class="hero-panel reveal" aria-label="当前议题与观察">
+            <div class="panel-intro">
+              <p class="panel-label">当前议题</p>
+              <p>页面右侧保留一点实验室气质，放近期真的在追的东西，而不是泛化宣传语。</p>
+            </div>
+
+            <div class="hero-log">
+              <article>
+                <span>01</span>
+                <div>
+                  <h2>鉴权与会话边界</h2>
+                  <p>多角色切换、跨系统登录态同步、越权路径与薄弱校验点。</p>
+                </div>
+              </article>
+              <article>
+                <span>02</span>
+                <div>
+                  <h2>组件漏洞复现</h2>
+                  <p>从公告到 PoC，再到环境依赖和真实可达性，逐步缩小判断误差。</p>
+                </div>
+              </article>
+              <article>
+                <span>03</span>
+                <div>
+                  <h2>蓝队检测回看</h2>
+                  <p>同一条攻击链里，哪些动作可见，哪些动作会被默认忽略。</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="hero-note">
+              <p class="panel-label">工作习惯</p>
+              <p>先复现，再判断；先留记录，再扩散；先形成约束，再谈体系。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container editorial-grid">
+          <div class="section-heading reveal">
+            <p class="eyebrow">OVERVIEW</p>
+            <h2>团队定位介于研究实验室与实战小组之间。</h2>
+            <p>
+              我们不想把页面做成模板化安全服务站，也不想只停在战队式展示。
+              更接近的状态，是一个长期运转的研究型团队：能训练、能分析、能复现，
+              也愿意把结果整理成别人可以直接接住的材料。
+            </p>
+          </div>
+
+          <aside class="editorial-card reveal">
+            <p class="panel-label">基本原则</p>
+            <ul class="plain-list plain-list-compact">
+              <li>先确认真实问题，再决定是否继续深挖。</li>
+              <li>先形成可验证记录，再输出抽象结论。</li>
+              <li>先把经验转成工程约束，再谈方法论沉淀。</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="tracks">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">RESEARCH TRACKS</p>
+            <h2>研究方向保持明确，但表达方式尽量克制。</h2>
+          </div>
+
+          <div class="track-list">
+            <article class="track-row reveal">
+              <h3>渗透测试</h3>
+              <p>关注入口、链路与边界条件，重点判断哪些问题真的会穿透到业务层。</p>
+            </article>
+            <article class="track-row reveal">
+              <h3>漏洞研究</h3>
+              <p>从漏洞公告、组件行为到利用限制，持续校正“能复现”和“能打通”之间的差异。</p>
+            </article>
+            <article class="track-row reveal">
+              <h3>红蓝对抗</h3>
+              <p>从攻击视角回看检测链路，明确哪些动作可观测、哪些路径仍然模糊。</p>
+            </article>
+            <article class="track-row reveal">
+              <h3>安全开发</h3>
+              <p>把问题翻译为鉴权约束、编码规范、依赖治理和上线前检查，而不是只留在报告里。</p>
+            </article>
+            <article class="track-row reveal">
+              <h3>CTF 训练</h3>
+              <p>把题目视作基础训练场，用来补知识面、拆技巧来源，并反哺真实环境判断。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="lab">
+        <div class="container lab-grid">
+          <div class="lab-copy reveal">
+            <p class="eyebrow">WORK MECHANISM</p>
+            <h2>研究机构的结构感，配上实验室式的推进方式。</h2>
+            <p class="section-copy">
+              日常工作不追求“流程图好看”，而是尽量缩短从发现问题到形成结论的路径，
+              再把这些结论以可复验的形式留下来。
+            </p>
+          </div>
+
+          <div class="timeline reveal">
+            <article class="timeline-item">
+              <span>跟踪</span>
+              <div>
+                <h3>漏洞与攻击面筛选</h3>
+                <p>先看是否值得投入，再决定复现深度与分析优先级。</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <span>复现</span>
+              <div>
+                <h3>环境搭建与条件确认</h3>
+                <p>不急着写大而空的结论，先把触发点、依赖和限制条件说清楚。</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <span>推演</span>
+              <div>
+                <h3>攻击路径与检测回看</h3>
+                <p>继续判断实际利用价值，以及蓝队侧能否有效看到这条链路。</p>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <span>沉淀</span>
+              <div>
+                <h3>脚本、笔记、规范</h3>
+                <p>把研究结果转成团队内部可复用的记录、工具和工程约束。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="ecosystem">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">TEAM ECOSYSTEM</p>
+            <h2>参考成熟安全团队，首页之外还应该有清晰的站群分工。</h2>
+            <p>
+              官网不需要承载所有内容，但应该把博客、靶场、导航、开源和情报这些核心入口组织起来。
+              这样团队看起来才像一个长期运转的体系，而不是一张一次性页面。
+            </p>
+          </div>
+
+          <div class="ecosystem-grid">
+            <article class="ecosystem-card editorial-card reveal">
+              <div class="ecosystem-top">
+                <p class="panel-label">团队门户</p>
+                <span class="ecosystem-status">首页中枢</span>
+              </div>
+              <h3>官网门户</h3>
+              <p>统一串联博客、靶场、导航、情报与开源项目，是对外认知的第一入口。</p>
+            </article>
+
+            <article class="ecosystem-card editorial-card reveal">
+              <div class="ecosystem-top">
+                <p class="panel-label">内容沉淀</p>
+                <span class="ecosystem-status">长期更新</span>
+              </div>
+              <h3>官方博客</h3>
+              <p>承载研究文章、漏洞复现、专题训练和分类归档，不把正文挤进官网首页。</p>
+            </article>
+
+            <article class="ecosystem-card editorial-card reveal">
+              <div class="ecosystem-top">
+                <p class="panel-label">训练体系</p>
+                <span class="ecosystem-status">能力证明</span>
+              </div>
+              <h3>团队靶场</h3>
+              <p>提供漏洞练习、题目环境和复盘入口，让训练能力有持续的公共落点。</p>
+            </article>
+
+            <article class="ecosystem-card editorial-card reveal">
+              <div class="ecosystem-top">
+                <p class="panel-label">知识组织</p>
+                <span class="ecosystem-status">精选资源</span>
+              </div>
+              <h3>安全导航</h3>
+              <p>整理工具、社区、漏洞平台、学习路线和常用资源，体现团队的结构化能力。</p>
+            </article>
+
+            <article class="ecosystem-card editorial-card reveal">
+              <div class="ecosystem-top">
+                <p class="panel-label">工程输出</p>
+                <span class="ecosystem-status">公开仓库</span>
+              </div>
+              <h3>开源项目</h3>
+              <p>展示工具脚本、自动化任务和流程模板，证明团队不只会分析，也会沉淀实现。</p>
+            </article>
+
+            <article class="ecosystem-card editorial-card reveal">
+              <div class="ecosystem-top">
+                <p class="panel-label">持续观察</p>
+                <span class="ecosystem-status">实时入口</span>
+              </div>
+              <h3>威胁情报</h3>
+              <p>通过播报页或观察页让外部看到团队持续运行，而不是只在静态页面里讲话。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="notes">
+        <div class="container records-grid">
+          <div class="section-heading reveal">
+            <p class="eyebrow">OPEN SOURCE & RECORDS</p>
+            <h2>真正有生命力的团队，应该同时有产出和归档。</h2>
+            <p>
+              参考优秀安全团队的做法，开源项目、博客、靶场复盘和威胁播报应当分别承担不同类型的内容。
+              官网只负责把它们说明白，并把入口组织好。
+            </p>
+          </div>
+
+          <div class="records-layout">
+            <article class="records-panel editorial-card reveal">
+              <p class="panel-label">开源项目方向</p>
+              <div class="records-list">
+                <div class="record-item">
+                  <h3>工具脚本</h3>
+                  <p>围绕资产、扫描、情报整理和日常分析沉淀小而稳的工具。</p>
+                </div>
+                <div class="record-item">
+                  <h3>自动化任务</h3>
+                  <p>把高频研究动作转成可复用的流程，而不是每次都从零开始操作。</p>
+                </div>
+                <div class="record-item">
+                  <h3>规范模板</h3>
+                  <p>将复盘格式、报告模板和研发约束公开出来，形成更稳定的协作接口。</p>
+                </div>
+              </div>
+            </article>
+
+            <div class="notes-stack">
+              <article class="note-card reveal note-card-shifted">
+                <p class="note-type">官方博客</p>
+                <h3>研究文章与漏洞复现</h3>
+                <p>把专题研究、漏洞分析和训练复盘长期归档，避免首页承担过多正文。</p>
+              </article>
+              <article class="note-card reveal">
+                <p class="note-type">团队靶场</p>
+                <h3>训练环境与题解回收</h3>
+                <p>靶场不只是展示训练，而是让能力建设有长期的、可持续更新的载体。</p>
+              </article>
+              <article class="note-card reveal note-card-narrow">
+                <p class="note-type">情报播报</p>
+                <h3>近期观察与信息流</h3>
+                <p>通过情报页持续输出观察结果，让外部感知团队并非停留在静态说明页。</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container contact-panel reveal">
+          <div>
+            <p class="eyebrow">CONTACT</p>
+            <h2>如果你关心同样的问题，可以和我们继续聊下去。</h2>
+            <p class="contact-copy">这里先保留占位入口，后续可以换成团队邮箱、公众号、GitHub 或招新表单。</p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:security-team@example.com">security-team@example.com</a>
+            <a class="button button-secondary" href="#top">回到顶部</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>麒麟安全团队 · Kylin Security Team</p>
+        <p>Research / Operations / Engineering</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

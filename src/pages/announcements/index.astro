@@ -1,0 +1,27 @@
+﻿---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AnnouncementCard from "../../components/AnnouncementCard.astro";
+import { getCollection } from "astro:content";
+
+const announcements = (await getCollection("announcements"))
+  .sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="团队日志" description="麒麟安全团队 QiLinSec 官方公告、招新、比赛、活动与站点更新。">
+  <section class="section-pad">
+    <div class="container-shell">
+      <p class="font-mono text-base uppercase tracking-[0.28em] text-qilinBlue">Operation Logs</p>
+      <h1 class="mt-4 text-4xl font-bold tracking-tight text-moon md:text-6xl">团队日志</h1>
+      <p class="mt-5 max-w-2xl text-mist">以终端日志的方式记录招新、比赛、活动、站点更新与团队通知，保持信息清晰、可追踪。</p>
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {announcements.map((item) => (
+          <AnnouncementCard title={item.data.title} description={item.data.description} date={item.data.date} category={item.data.category} pinned={item.data.pinned} href={`/announcements/${item.slug}`} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+
+
+
+

@@ -1,0 +1,56 @@
+﻿# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+.astro/
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Local temporary files
+*.tmp
+*.temp
+*.bak
+*.local
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Generated archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Optional local exports
+exports/
+
+# Do not commit local spreadsheet exports unless intentionally needed
+~$*.xlsx
+~$*.xls

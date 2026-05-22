@@ -1,0 +1,23 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MemberCard from "../components/MemberCard.astro";
+import { members } from "../data/members";
+---
+<BaseLayout title="Operator Profiles" description="麒麟安全团队 QiLinSec Operator Profiles、研究方向与公开成果。">
+  <section class="py-16 md:py-20">
+    <div class="container-shell">
+      <p class="font-mono text-base uppercase tracking-[0.28em] text-qilinRed">Operators</p>
+      <h1 class="mt-4 text-4xl font-bold tracking-tight text-moon md:text-6xl">Operator Profiles</h1>
+      <p class="mt-5 max-w-2xl text-mist">当前使用占位数据。等你收集成员昵称、方向、简介和公开成果后，只需要更新 `src/data/members.ts`。</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {members.map((member) => <MemberCard {...member} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+
+
+
+
+

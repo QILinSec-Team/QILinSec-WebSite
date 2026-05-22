@@ -1,0 +1,28 @@
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("posts")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<BaseLayout title="研究笔记" description="麒麟安全团队 QiLinSec 技术文章、漏洞复现、CTF Writeup 与安全开发记录。">
+  <section class="section-pad">
+    <div class="container-shell">
+      <p class="font-mono text-base uppercase tracking-[0.28em] text-qilinRed">Research Notes</p>
+      <h1 class="mt-4 text-4xl font-bold tracking-tight text-moon md:text-6xl">研究笔记</h1>
+      <p class="mt-5 max-w-2xl text-mist">沉淀漏洞复现、CTF Writeup、红蓝复盘、安全开发和团队训练记录，形成可检索的研究输出。</p>
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {posts.map((post) => (
+          <a href={`/blog/${post.slug}`} class="glass-panel block rounded-3xl p-6 font-mono transition hover:-translate-y-1 hover:border-qilinRed/45">
+            <span class="text-xs uppercase tracking-[0.18em] text-qilinRed">[research:{post.data.category}]</span>
+            <h2 class="mt-5 font-sans text-2xl font-bold text-moon">{post.data.title}</h2>
+            <p class="mt-4 font-sans text-base leading-7 text-mist">{post.data.description}</p>
+            <time class="mt-5 block font-mono text-xs uppercase tracking-[0.2em] text-white/45" datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString("zh-CN")}</time>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+
+
